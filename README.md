@@ -23,6 +23,10 @@ Call the gates from a `pull_request` / `pull_request_review` triggered workflow
 so the PR event context is inherited:
 
 ```yaml
+on:
+  pull_request:
+  pull_request_review:
+
 jobs:
   precheck:
     uses: t-head/.github/.github/workflows/user-precheck.yml@main
@@ -45,7 +49,7 @@ Notes:
 - `human-review` polls for up to 6 hours. Only approvals from reviewers with
   write access open the gate; `COMMENTED` reviews do not change a verdict.
   If the runner job is killed before approval, the `pull_request_review` event
-  from a later approve re-runs the workflow, so the gate still turns green.
+  from a later approval re-runs the workflow, so the gate still turns green.
 - `pr-issue-link` accepts closing keywords, plain `#123` / `owner/repo#123`
   references and issue URLs in the PR description; closed issues and
   inaccessible references are ignored. Bot-authored PRs are skipped. Linking
